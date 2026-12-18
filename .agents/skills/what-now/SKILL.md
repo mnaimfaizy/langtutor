@@ -1,10 +1,10 @@
 ---
-name: ask-matt
-description: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
+name: what-now
+description: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo (adapted from mattpocock/skills' ask-matt).
 disable-model-invocation: true
 ---
 
-# Ask Matt
+# What Now
 
 You don't remember every skill, so ask.
 

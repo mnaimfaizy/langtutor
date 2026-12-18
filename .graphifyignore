@@ -62,7 +62,8 @@ data/
 pnpm-lock.yaml
 
 # Tooling / harness meta — skill docs & reports describe the toolchain, not the app.
-# (Drop this line if you WANT the .claude/skills/*.md in the graph.)
+# (Drop these lines if you WANT the .agents/skills/*.md in the graph.)
+.agents/
 .claude/
 coverage/
 test-results/

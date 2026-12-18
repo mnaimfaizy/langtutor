@@ -20,4 +20,5 @@ PLAN.md
 English Learning Web App Guide.md
 # Skill docs with `path/*` globs — Prettier Markdown treats `*` as emphasis and
 # rewrites e.g. `llm/*` → `llm/_` (issue #108).
+.agents/skills/**/SKILL.md
 .claude/skills/**/SKILL.md
