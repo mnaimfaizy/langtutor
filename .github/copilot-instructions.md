@@ -6,9 +6,9 @@ Then read `CLAUDE.md` for skill-routing and close-out expectations.
 
 ## Skills in this repository
 
-Project skills live under `.claude/skills/`. Prefer invoking the matching skill before implementing work:
+Project skills live under `.agents/skills/` (symlinked at `.claude/skills/`). Prefer invoking the matching skill before implementing work:
 
-- `ask-matt` when unsure which skill to use
+- `what-now` when unsure which skill to use
 - `grill-with-docs`, `to-prd`, `to-issues`, `implement`, `tdd` for delivery flow
 - `diagnosing-bugs`, `resolving-merge-conflicts`, `triage` for maintenance flows
 - `seam-discipline`, `stack-conventions` whenever touching seams or app/lib/ui code

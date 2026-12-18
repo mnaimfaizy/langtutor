@@ -88,33 +88,33 @@ Full detail in `docs/architecture.md`. Key points:
 8. **Secrets/endpoints server-only** (`.env.local` / `profile.settings`), never in client bundles.
 9. **Commit only when the user asks.**
 
-## Skills (`.claude/skills/`)
+## Skills (`.agents/skills/`)
 
-Not sure which skill to use? Start with **`/ask-matt`**.
+Canonical repo skills live in `.agents/skills/` (auto-discovered by Antigravity); `.claude/skills`
+is a relative symlink to `../.agents/skills` so Claude Code, Cursor, and Copilot share the same
+source. Generic workflow skills (`tdd`, `diagnosing-bugs`, `codebase-design`,
+`improve-codebase-architecture`, `handoff`) come from user-level global skills.
+
+Not sure which skill to use? Start with **`/what-now`**.
 
 **Planning & design:**
 
-- **`ask-matt`** — Router: which skill or flow fits your situation.
+- **`what-now`** — Router: which skill or flow fits your situation.
 - **`grill-with-docs`** — Relentless interview to sharpen a plan + produce ADRs/glossary.
 - **`domain-modeling`** — Build/sharpen `CONTEXT.md` and ADRs as designs crystallise.
 - **`prototype`** — Throwaway code to answer a design question (logic TUI or UI variants).
-- **`codebase-design`** — Shared vocabulary for deep modules (seam, adapter, leverage, locality).
-- **`improve-codebase-architecture`** — Scan for deepening opportunities; HTML report + grilling.
 
 **Delivery:**
 
 - **`to-prd`** — Turn a discussion into a PRD published to GitHub issues.
 - **`to-issues`** — Break a PRD into independently-grabbable vertical-slice GitHub issues.
 - **`implement`** — Implement a GitHub issue test-first.
-- **`tdd`** — Test-driven development (red-green-refactor, vertical slices).
 
 **Maintenance:**
 
 - **`triage`** — Move GitHub issues through triage roles; write agent-ready briefs.
-- **`diagnosing-bugs`** — Structured 6-phase debug loop for hard bugs and regressions.
 - **`e2e-playwright`** — Playwright e2e: Mac stubs, service-worker isolation, auth-aware seeding.
 - **`resolving-merge-conflicts`** — Structured approach to git merge/rebase conflicts.
-- **`handoff`** — Compact the current conversation into a handoff document for the next session/agent.
 
 **Project-specific:**
 
@@ -138,7 +138,8 @@ data/       Bundled datasets (WordNet, Words-CEFR, grammar map, seed,
 workers/    Web workers (WER, audio normalize).
 tests/      Vitest unit + Playwright e2e.
 docs/       Architecture, conventions, roadmap history, decisions.
-.claude/    skills/ + settings.json.
+.agents/    Canonical skills/ (auto-discovered by Antigravity).
+.claude/    skills -> ../.agents/skills + settings.json.
 ```
 
 ## Definition of Done (every feature)

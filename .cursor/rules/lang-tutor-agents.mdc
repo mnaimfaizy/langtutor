@@ -1,5 +1,5 @@
 ---
-description: "Lang-Tutor assistant baseline: follow AGENTS.md/CLAUDE.md and use .claude skills."
+description: "Lang-Tutor assistant baseline: follow AGENTS.md/CLAUDE.md and use .agents/skills."
 alwaysApply: true
 ---
 
@@ -7,7 +7,7 @@ Read `AGENTS.md` first for canonical architecture, hard rules, and delivery work
 
 Read `CLAUDE.md` second for skill routing and close-out steps.
 
-Use repository skills from `.claude/skills/` for task-specific workflows. If unsure, start with `ask-matt`.
+Use repository skills from `.agents/skills/` (symlinked at `.claude/skills/`) for task-specific workflows. If unsure, start with `what-now`.
 
 Use `handoff` to produce a compact handoff document when context needs to be transferred to a new session/agent.
 
