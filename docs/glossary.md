@@ -121,3 +121,9 @@
 **Self-service registration** — Public sign-up flow where any visitor can create an account via Supabase Auth, without requiring an admin to create the account first (amends ADR 0001).
 
 **Per-user rate limiting** — A guard that caps the number of AI API requests a single user can make per day, protecting shared free-tier API keys from exhaustion. Deferred post-launch feature (ADR 0012).
+
+**Offline read cache** — A per-user client-side IndexedDB mirror behind `ContentRepository` that caches server reads on demand and via proactive background prefetch so content stays readable without connectivity, and is wiped on sign-out (ADRs 0058–0059).
+
+**Offline read-only mode** — The degraded PWA state active when the server or internet is unreachable, allowing users to read cached content while pausing mutations with a global banner and disabled write controls (ADRs 0057, 0061).
+
+**OfflineReadOnlyError** — Typed error thrown by the offline caching `ContentRepository` wrapper when a write operation is attempted while offline, ensuring mutations never silently fail or corrupt local cache state (ADR 0061).
