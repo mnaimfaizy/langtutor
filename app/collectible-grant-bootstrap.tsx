@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
+import { isPublicAppPath } from "@/lib/auth/public-paths";
 import type { CollectibleDef } from "@/lib/gamification/collectibles";
 import { grantCollectibleForUnit } from "@/lib/gamification/collectibles";
 import { onUnitCompleted } from "@/lib/path/unit-events";
@@ -19,7 +20,7 @@ export function CollectibleGrantBootstrap() {
   const dismiss = useCallback(() => setToast(null), []);
 
   useEffect(() => {
-    if (pathname === "/" || pathname.startsWith("/login") || pathname.startsWith("/sign-up")) {
+    if (isPublicAppPath(pathname)) {
       return;
     }
 

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
+import { isPublicAppPath } from "@/lib/auth/public-paths";
 import { getContentRepository } from "@/lib/registry";
 import { loadSeedIfEmpty } from "@/lib/content/seed";
 
@@ -22,8 +23,7 @@ export function SeedBootstrap() {
   const [status, setStatus] = useState<SeedStatus | null>(null);
 
   useEffect(() => {
-    if (pathname === "/" || pathname.startsWith("/login") || pathname.startsWith("/sign-up"))
-      return;
+    if (isPublicAppPath(pathname)) return;
     let active = true;
     const repo = getContentRepository();
 

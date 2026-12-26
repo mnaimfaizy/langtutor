@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
 import { FlameIcon, TrophyIcon } from "@/app/icons";
+import { isPublicAppPath } from "@/lib/auth/public-paths";
 import type { GamificationState } from "@/lib/db";
 import { isStreakAtRisk, xpLevelRingBounds } from "@/lib/gamification";
 import { getContentRepository } from "@/lib/registry";
@@ -17,8 +18,7 @@ export function GamificationHud() {
   // Re-fetch whenever the user navigates to a new route so the HUD reflects
   // XP/level/streak updated by a completed review session.
   useEffect(() => {
-    if (pathname === "/" || pathname.startsWith("/login") || pathname.startsWith("/sign-up"))
-      return;
+    if (isPublicAppPath(pathname)) return;
     void getContentRepository()
       .getGamification()
       .then((g) => {

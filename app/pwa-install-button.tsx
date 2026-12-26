@@ -2,13 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-import { InstallIcon } from "./icons";
+import { subscribeInstallPrompt, type BeforeInstallPromptEvent } from "@/lib/pwa/install-prompt";
 import { Button } from "@/ui";
-
-interface BeforeInstallPromptEvent extends Event {
-  prompt(): Promise<void>;
-  readonly userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
-}
+import { InstallIcon } from "./icons";
 
 /**
  * Captures the browser's `beforeinstallprompt` event and shows an "Install app" button.
@@ -18,15 +14,11 @@ export function PWAInstallButton() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
-    const handler = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e as BeforeInstallPromptEvent);
-    };
-    window.addEventListener("beforeinstallprompt", handler);
-    window.addEventListener("appinstalled", () => setDeferredPrompt(null));
-    return () => {
-      window.removeEventListener("beforeinstallprompt", handler);
-    };
+    return subscribeInstallPrompt(
+      window,
+      (event) => setDeferredPrompt(event),
+      () => setDeferredPrompt(null),
+    );
   }, []);
 
   if (!deferredPrompt) return null;
