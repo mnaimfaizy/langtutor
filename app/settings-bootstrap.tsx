@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
+import { isPublicAppPath } from "@/lib/auth/public-paths";
 import { settingsToOverrides } from "@/lib/llm/settings";
 import { getContentRepository } from "@/lib/registry";
 
@@ -13,8 +14,7 @@ import { getContentRepository } from "@/lib/registry";
 export function SettingsBootstrap() {
   const pathname = usePathname();
   useEffect(() => {
-    if (pathname === "/" || pathname.startsWith("/login") || pathname.startsWith("/sign-up"))
-      return;
+    if (isPublicAppPath(pathname)) return;
     let active = true;
     void getContentRepository()
       .getSettings()
