@@ -64,6 +64,10 @@
 
 **Exam buffer** — the next chapter exam (filled items) prepared while the AI provider is reachable, so a gate can still be taken offline.
 
+**Approved exam catalog** — the bounded pool of Pre-A1 stage `targetVocab` (with bundled curated fallback) filtered to admin-approved images and TTS audio, from which deterministic exam sections are assembled (ADRs 0062–0063).
+
+**Multimodal exam item** — a discriminated-union chapter exam item (`kind`-tagged) whose presentation matches its skill (text MCQ, phonics sound-to-letter, picture-to-word, word-to-picture, or listen-to-picture) while keeping 4-choice deterministic scoring (ADR 0062).
+
 **Curriculum constants** — slow-changing assets the teacher plans around: grammar constructions and a general vocabulary base (extra vocab retrieved gradually).
 
 **Pre-A1 tier** — content tier below A1 for true beginners; planned to grow beyond the initial four single-activity units into a richer multi-unit, multi-activity chapter with a chapter exam (ADR 0016, ADR 0040). The syllabus SoT is **kids-first**; adults on pre-A1 share the same fundamentals, with a friendly/entertaining path for both (ADR 0046).
